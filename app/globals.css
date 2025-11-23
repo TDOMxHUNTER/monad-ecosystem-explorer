@@ -1,0 +1,91 @@
+@import "tailwindcss/theme" layer(theme);
+@import "tailwindcss/preflight" layer(base);
+@import "tailwindcss/utilities" layer(utilities);
+
+@theme {
+  --font-family-orbitron: 'Orbitron', monospace;
+
+  --color-monad-purple: #831dff;
+  --color-monad-pink: #a855f7;
+  --color-monad-cyan: #d8b4fe;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+html {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+@layer utilities {
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulse-glow {
+    from {
+      text-shadow: 0 0 20px #d8b4fe, 0 0 40px #831dff;
+    }
+
+    to {
+      text-shadow: 0 0 30px #d8b4fe, 0 0 60px #831dff, 0 0 10px #fff;
+    }
+  }
+
+  .glassmorphism {
+    background: rgba(10, 0, 20, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(216, 180, 254, 0.5);
+    box-shadow: 0 0 30px rgba(131, 29, 255, 0.2), inset 0 0 20px rgba(131, 29, 255, 0.1);
+  }
+
+  .scan-line {
+    animation: scan-move 2s ease-in-out infinite;
+    background: linear-gradient(to bottom, transparent, #d8b4fe, transparent);
+  }
+
+  @keyframes scan-move {
+    0% {
+      top: 0%;
+      opacity: 0;
+    }
+
+    10% {
+      opacity: 1;
+    }
+
+    90% {
+      opacity: 1;
+    }
+
+    100% {
+      top: 100%;
+      opacity: 0;
+    }
+  }
+
+  .avatar-pulse {
+    animation: avatar-pulse 2s infinite;
+  }
+
+  @keyframes avatar-pulse {
+    0% {
+      box-shadow: 0 0 5px #831dff;
+    }
+
+    50% {
+      box-shadow: 0 0 20px #831dff;
+    }
+
+    100% {
+      box-shadow: 0 0 5px #831dff;
+    }
+  }
+}

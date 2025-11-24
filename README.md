@@ -229,10 +229,9 @@ MIT License - feel free to use this project however you'd like!
 
 ## 📞 Support
 
-- **Issues**: [GitHub Issues](your-repo-url/issues)
-- **Twitter**: [@YourHandle](https://x.com/yourhandle)
-- **Discord**: [Monad Discord](https://discord.gg/monad)
-
+- **Issues**: Just create a PR in this repo with your issue or create issue in the issue section..
+- **Twitter**: [@YourHandle](https://x.com/_fazalurrehman0)
+- **Discord Username**: fazalurrehman0
 ---
 
 **Built with 💜 for the Monad ecosystem**

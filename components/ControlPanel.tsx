@@ -9,27 +9,31 @@ interface ControlPanelProps {
 
 export default function ControlPanel({ isHandActive, toggleHand, isVoiceActive, toggleVoice }: ControlPanelProps) {
     return (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-2 md:gap-4">
             <button
                 onClick={toggleHand}
-                className={`px-6 py-3 min-w-[200px] text-left font-orbitron text-sm tracking-wide
+                className={`px-3 py-2 md:px-6 md:py-3 min-w-[140px] md:min-w-[200px] text-left font-orbitron text-xs md:text-sm tracking-wide
            bg-black/80 border border-monad-cyan text-monad-cyan rounded
            backdrop-blur-md transition-all duration-300
            hover:bg-monad-cyan/20 hover:shadow-[0_0_20px_rgba(0,255,255,0.4)]
            ${isHandActive ? 'bg-monad-cyan/30 shadow-[0_0_25px_rgba(0,255,255,0.6)] text-white' : ''}`}
             >
-                HAND GESTURES: {isHandActive ? 'ON' : 'OFF'}
+                <span className="hidden md:inline">HAND GESTURES: </span>
+                <span className="md:hidden">HAND: </span>
+                {isHandActive ? 'ON' : 'OFF'}
             </button>
 
             <button
                 onClick={toggleVoice}
-                className={`px-6 py-3 min-w-[200px] text-left font-orbitron text-sm tracking-wide
+                className={`px-3 py-2 md:px-6 md:py-3 min-w-[140px] md:min-w-[200px] text-left font-orbitron text-xs md:text-sm tracking-wide
            bg-black/80 border border-monad-cyan text-monad-cyan rounded
            backdrop-blur-md transition-all duration-300
            hover:bg-monad-cyan/20 hover:shadow-[0_0_20px_rgba(0,255,255,0.4)]
            ${isVoiceActive ? 'bg-monad-cyan/30 shadow-[0_0_25px_rgba(0,255,255,0.6)] text-white' : ''}`}
             >
-                VOICE CONTROL: {isVoiceActive ? 'ON' : 'OFF'}
+                <span className="hidden md:inline">VOICE CONTROL: </span>
+                <span className="md:hidden">VOICE: </span>
+                {isVoiceActive ? 'ON' : 'OFF'}
             </button>
         </div>
     );

@@ -97,56 +97,52 @@ export default function Home() {
     speak(`Initiating scan for ${term}`);
 
     // Determine delay based on term
-    const delay = 2000;
+    setIsScanning(false);
+    setHunterText(`Engaging AI semantic analysis for "${term}"...`);
 
-    setTimeout(async () => {
-      setIsScanning(false);
-      setHunterText(`Engaging AI semantic analysis for "${term}"...`);
+    try {
+      // Call updated API with query - server handles data loading
+      const response = await fetch('/api/gemini', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          query: term
+        })
+      });
 
-      try {
-        // Call updated API with query - server handles data loading
-        const response = await fetch('/api/gemini', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            query: term
-          })
-        });
+      if (!response.ok) {
+        throw new Error(`API Error: ${response.status}`);
+      }
 
-        if (!response.ok) {
-          throw new Error(`API Error: ${response.status}`);
+      const data = await response.json();
+      let aiMatches: string[] = [];
+
+      if (data.candidates?.[0]?.content?.parts?.[0]?.text) {
+        const text = data.candidates[0].content.parts[0].text;
+        // Extract JSON array from text (handle potential markdown formatting)
+        const jsonMatch = text.match(/\[[\s\S]*\]/);
+        if (jsonMatch) {
+          aiMatches = JSON.parse(jsonMatch[0]);
         }
+      }
 
-        const data = await response.json();
-        let aiMatches: string[] = [];
-
-        if (data.candidates?.[0]?.content?.parts?.[0]?.text) {
-          const text = data.candidates[0].content.parts[0].text;
-          // Extract JSON array from text (handle potential markdown formatting)
-          const jsonMatch = text.match(/\[[\s\S]*\]/);
-          if (jsonMatch) {
-            aiMatches = JSON.parse(jsonMatch[0]);
-          }
-        }
-
-        if (aiMatches.length > 0) {
-          const aiTargets = dataPoints.filter(p => aiMatches.includes(p.name));
-          if (aiTargets.length > 0) {
-            handleFoundTargets(aiTargets, term);
-          } else {
-            handleNoResults(term);
-          }
+      if (aiMatches.length > 0) {
+        const aiTargets = dataPoints.filter(p => aiMatches.includes(p.name));
+        if (aiTargets.length > 0) {
+          handleFoundTargets(aiTargets, term);
         } else {
           handleNoResults(term);
         }
-
-      } catch (e) {
-        console.error("AI Search Error:", e);
-        setHunterText("AI Core Connection Failed.");
-        speak("Connection to AI core failed.");
-        setTimeout(() => handleNoResults(term), 2000);
+      } else {
+        handleNoResults(term);
       }
-    }, delay);
+
+    } catch (e) {
+      console.error("AI Search Error:", e);
+      setHunterText("AI Core Connection Failed.");
+      speak("Connection to AI core failed.");
+      setTimeout(() => handleNoResults(term), 2000);
+    }
   };
 
   const handleCloseResults = () => {
@@ -204,20 +200,30 @@ export default function Home() {
       <div className="absolute top-0 left-0 w-full h-full pointer-events-none z-10">
 
         {/* Header */}
-        <div className="absolute top-8 left-0 w-full flex justify-center pointer-events-auto">
+        <div className="absolute top-4 md:top-8 left-0 w-full flex justify-center pointer-events-auto px-4">
           <SearchBar onSearch={handleSearch} />
         </div>
 
-        {/* Title */}
-        <div className="absolute top-8 left-8">
-          <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-monad-purple to-monad-cyan animate-pulse-glow">
-            MONAD ELEMENT
-          </h1>
-          <p className="text-sm text-monad-cyan tracking-widest opacity-80">MONAD ECOSYSTEM EXPLORER</p>
+        {/* Mobile Title - Below search bar */}
+        <div className="md:hidden absolute top-20 left-0 w-full flex justify-center">
+          <div className="text-center">
+            <h1 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-monad-purple to-monad-cyan animate-pulse-glow">
+              MONAD ELEMENT
+            </h1>
+            <p className="text-xs text-monad-cyan tracking-widest opacity-80">ECOSYSTEM EXPLORER</p>
+          </div>
         </div>
 
-        {/* Control Panel */}
-        <div className="absolute bottom-8 left-8 pointer-events-auto">
+        {/* Desktop Title - Top left */}
+        <div className="hidden md:block absolute top-8 left-8">
+          <h1 className="text-2xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-monad-purple to-monad-cyan animate-pulse-glow">
+            MONAD ELEMENT
+          </h1>
+          <p className="text-xs md:text-sm text-monad-cyan tracking-widest opacity-80">MONAD ECOSYSTEM EXPLORER</p>
+        </div>
+
+        {/* Control Panel - Responsive positioning */}
+        <div className="absolute bottom-4 left-4 md:bottom-8 md:left-8 pointer-events-auto">
           <ControlPanel
             isHandActive={isHandActive}
             toggleHand={() => setIsHandActive(!isHandActive)}
@@ -226,17 +232,17 @@ export default function Home() {
           />
         </div>
 
-        {/* Hunter AI Popup */}
-        {(showHunter || isSearchMode) && (
-          <div className="absolute top-1/2 left-8 transform -translate-y-1/2 pointer-events-auto">
+        {/* Hunter AI Popup - Responsive positioning */}
+        {(showHunter || isSearchMode) && !popupData && (
+          <div className="absolute top-1/2 left-4 md:left-8 transform -translate-y-1/2 pointer-events-auto">
             <HunterAI text={hunterText} />
           </div>
         )}
 
-        {/* Multi-Results Panel */}
+        {/* Multi-Results Panel - Responsive grid */}
         {searchResults.length > 0 && (
           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-auto bg-black/90 backdrop-blur-md z-50">
-            <div className="grid grid-cols-3 gap-6 max-w-4xl max-h-[70vh] overflow-y-auto p-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 max-w-4xl max-h-[70vh] overflow-y-auto p-4">
               {searchResults.map((item, idx) => (
                 <div key={idx}
                   onClick={() => setPopupData(item)}
@@ -278,6 +284,7 @@ export default function Home() {
         onRotate={handleHandRotate}
         onPinch={handleHandPinch}
         onStatusChange={logHandStatus}
+        onClose={() => setIsHandActive(false)}
       />
 
     </main>

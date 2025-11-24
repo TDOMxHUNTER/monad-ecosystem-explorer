@@ -9,8 +9,8 @@ const orbitron = Orbitron({
 });
 
 export const metadata: Metadata = {
-  title: "Stark Element Discovery",
-  description: "Deep Chromosphere - Monad Explorer",
+  title: "Monad Element Discovery",
+  description: "Monad Element - Monad Explorer",
 };
 
 export default function RootLayout({

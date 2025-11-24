@@ -200,7 +200,7 @@ const count = 1500; // Increase for denser tunnel
 - [x] AI semantic search
 - [x] 305+ ecosystem projects
 - [x] Interactive data markers
-- [ ] Voice command navigation
+- [x] Voice command navigation
 - [ ] Hand gesture controls
 - [ ] VR/AR support
 - [ ] Mobile app

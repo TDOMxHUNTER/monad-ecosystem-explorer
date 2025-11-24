@@ -14,7 +14,7 @@
 - **AI-Powered Search** - Semantic search using Google Gemini 2.0 Flash
 - **305+ Ecosystem Projects** - Comprehensive database of Monad ecosystem dApps
 - **Real-time Interaction** - Click on data markers to explore project details
-- **Voice Commands** - Navigate using voice (Coming Soon)
+- **Voice Commands** - Navigate using voice
 - **Hand Gestures** - Control with hand tracking (Coming Soon)
 
 ### 🎨 Visual Design
